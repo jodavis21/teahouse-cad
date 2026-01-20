@@ -1,0 +1,63 @@
+# Japanese Tea House Blueprint Generator - Configuration
+# All measurements in inches unless noted otherwise
+
+dimensions:
+  width: 120           # 10 feet (short side)
+  depth: 144           # 12 feet (long side)
+  wall_height: 96      # 8 feet to top plate
+  roof_pitch: 4        # rise per 12" run (4:12 pitch)
+  overhang: 12         # roof overhang in inches
+
+foundation:
+  type: "piers"        # piers, skids, or slab
+  pier_diameter: 12    # Sonotube diameter
+  pier_depth: 18       # below grade
+  # Pier locations calculated automatically at corners and midpoints
+
+framing:
+  stud_spacing: 16     # inches on center
+  joist_spacing: 16    # inches on center
+  rafter_spacing: 16   # inches on center
+  stud_size: "2x4"     # wall studs
+  joist_size: "2x8"    # floor joists
+  rim_joist_size: "2x10"  # rim/band joists
+  rafter_size: "2x8"   # roof rafters
+  hip_rafter_size: "2x10"  # hip rafters (larger for span)
+  ridge_size: "2x10"   # ridge board
+  header_size: "2x12"  # headers over openings
+
+features:
+  circular_window:
+    enabled: true
+    diameter: 36       # inches
+    wall: "east"       # which wall
+    center_x: 60       # center from left edge of wall (inches)
+    center_height: 54  # center height from floor (inches)
+
+  entry_door:
+    enabled: true
+    width: 72          # inches (double shoji doors)
+    height: 80         # inches
+    wall: "south"
+    center_x: 72       # center from left edge of wall (inches)
+
+  rectangular_window:
+    enabled: true
+    width: 36          # inches
+    height: 24         # inches
+    wall: "east"       # same wall as circular, above it
+    center_x: 60
+    sill_height: 78    # sill height from floor
+
+  electrical_conduit:
+    enabled: true
+    entry_wall: "north"
+    entry_height: 12   # inches from floor
+    # Conduit paths shown dashed on drawings
+
+# Drawing settings
+drawing:
+  scale: 1             # 1 unit = 1 inch
+  dimension_text_height: 3
+  annotation_text_height: 4
+  title_text_height: 8
